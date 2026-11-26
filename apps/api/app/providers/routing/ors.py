@@ -19,7 +19,7 @@ from app.providers.routing.base import (
 logger = logging.getLogger(__name__)
 
 SNAP_RADIUS_M = 900
-BASE_URL = "https://api.openrouteservice.org/v2/directions"
+BASE_URL = "https://api.heigit.org/openrouteservice/v2/directions"
 ATTRIBUTION = "© openrouteservice.org by HeiGIT | Map data © OpenStreetMap contributors"
 ALTERNATIVES_WARNING = "alternatives_unavailable"
 

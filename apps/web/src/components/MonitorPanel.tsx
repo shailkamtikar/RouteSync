@@ -195,7 +195,7 @@ export function MonitorPanel({ journeyId }: { journeyId: string }) {
   const running = RUNNING.includes(data.journey.status);
   const nextEta = eta?.next_stop.eta ?? null;
   const destEta = eta?.destination.eta ?? null;
-  const late = eta?.commitment && eta.commitment.status !== "on_time";
+  const late = eta?.commitment && eta.commitment.status !== "on_time" && !eta.commitment.is_early;
 
   return (
     <div className={ui.stack}>

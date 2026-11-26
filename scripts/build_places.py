@@ -114,7 +114,7 @@ def geocode(name: str, lat: float, lng: float):
         }
     )
     with urllib.request.urlopen(
-        f"https://api.openrouteservice.org/geocode/search?{query}", timeout=30
+        f"https://api.heigit.org/pelias/v1/search?{query}", timeout=30
     ) as response:
         data = json.load(response)
     for feature in data.get("features", []):

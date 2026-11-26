@@ -48,7 +48,10 @@ async function shot(page, name, url, wait = 6000, action) {
   await shot(page, "04-services", `${base}/dashboard/services`, 4000);
   await shot(page, "05-service-routes", `${base}/dashboard/services/${ids.service}`, 7000);
   await shot(page, "06-journeys", `${base}/dashboard/journeys`, 4000);
-  await shot(page, "07-journey-plan", `${base}/dashboard/journeys/${ids.ready}`, 6000);
+  await shot(page, "07-journey-plan", `${base}/dashboard/journeys/${ids.ready}`, 6000, async () => {
+    await page.evaluate(() => window.scrollTo(0, 430));
+    await page.waitForTimeout(800);
+  });
   await shot(page, "08-bookings", `${base}/dashboard/journeys/${ids.ready}`, 4000, async () => {
     await page.getByRole("tab", { name: /Bookings/ }).click();
     await page.waitForTimeout(2500);

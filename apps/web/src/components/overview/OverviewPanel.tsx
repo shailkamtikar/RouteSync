@@ -220,7 +220,7 @@ export function OverviewPanel() {
               )}
               {live.map((journey, index) => {
                 const view = views.get(journey.id);
-                const late = view?.commitment && view.commitment.status !== "on_time";
+                const late = view?.commitment && view.commitment.status !== "on_time" && !view.commitment.is_early;
                 return (
                   <article
                     key={journey.id}
